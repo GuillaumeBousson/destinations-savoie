@@ -149,7 +149,13 @@ server <- function(input, output, session) {
       fitBounds(5.6, 45.05, 7.2, 46.42)
   })
 
+  # Dans le navigateur, la carte met un moment à s'afficher : on attend
+  # qu'elle soit prête avant d'y dessiner les communes.
+  carte_prete <- reactiveVal(FALSE)
+  observeEvent(input$carte_bounds, carte_prete(TRUE), once = TRUE)
+
   observe({
+    req(carte_prete())
     indicateur <- input$indicateur
     valeurs <- communes[[indicateur]]
     palette <- couleurs_carte(indicateur, valeurs)
