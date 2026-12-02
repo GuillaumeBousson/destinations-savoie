@@ -31,7 +31,7 @@ INDICATEURS <- c(
 )
 
 DESCRIPTIONS <- c(
-  "Grande station" = "Le tourisme fait vivre la commune. On y compte souvent plus de dix lits touristiques par habitant, et la majorité des salariés travaillent dans l'hébergement, la restauration ou les remontées mécaniques. L'emploi y progresse nettement, alors que le nombre de lits marchands stagne.",
+  "Grande station" = "Le tourisme fait vivre la commune. On y compte souvent plus de dix lits touristiques par habitant, et la majorité des salariés travaillent dans l'hébergement, la restauration ou les remontées mécaniques. L'emploi y progresse nettement, alors que le nombre de lits marchands recule légèrement.",
   "Hébergement marchand en recul" = "Surtout de petites stations, où plus de la moitié des lits marchands ont disparu depuis 2016. L'hébergement repose désormais presque entièrement sur les résidences secondaires, des lits souvent occupés quelques semaines par an.",
   "Station thermale ou de vallée" = "Villes thermales, communes de fond de vallée au pied des domaines skiables. Le tourisme compte, mais il ne domine pas l'économie locale, et l'hébergement est surtout fait de résidences secondaires.",
   "Lac et campings" = "Les bords de lac et les communes de plein air. Les campings y tiennent une place qu'ils n'ont nulle part ailleurs, ce qui en fait les communes où la part des lits marchands est la plus forte.",
@@ -93,7 +93,8 @@ ui <- page_navbar(
     uiOutput("chiffres"),
     layout_columns(
       col_widths = c(7, 5),
-      card(card_header("Emploi salarié touristique au 31 décembre"), plotOutput("graphique_emploi", height = 320)),
+      card(card_header("Emploi salarié touristique au 31 décembre"), plotOutput("graphique_emploi", height = 320),
+           card_footer(class = "small text-muted", "Fin 2020, les stations de ski étaient fermées.")),
       card(card_header("Lits marchands"), plotOutput("graphique_lits", height = 320))
     ),
     card(card_header("À comparer avec des destinations du même profil"), tableOutput("comparaison"))
@@ -235,7 +236,8 @@ server <- function(input, output, session) {
     validate(need(sum(lits$lits) > 0, "Aucun hébergement marchand recensé dans cette commune."))
     ggplot(lits, aes(factor(annee), lits, fill = type)) +
       geom_col(width = 0.6) +
-      scale_fill_manual(values = c("#1b4f72", "#48a868", "#5dade2")) +
+      scale_fill_manual(values = c("Hôtels" = BLEU, "Campings" = "#48a868",
+                                   "Résidences de tourisme, villages vacances" = "#5dade2")) +
       scale_y_continuous(labels = function(x) entier(x)) +
       labs(x = NULL, y = NULL, fill = NULL) +
       guides(fill = guide_legend(ncol = 1))
