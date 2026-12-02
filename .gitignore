@@ -1,0 +1,7 @@
+.Rproj.user
+.Rhistory
+.RData
+.Ruserdata
+
+# Données : téléchargées puis reconstruites par les scripts
+data/
