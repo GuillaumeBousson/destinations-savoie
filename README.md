@@ -15,7 +15,8 @@ deux départements :
 
 **[Ouvrir l'application](https://guillaumebousson.github.io/destinations-savoie/)** : une carte,
 le portrait de chaque commune et la description des profils. Elle tourne directement dans le
-navigateur ; le premier chargement prend quelques secondes.
+navigateur, sans serveur : au premier chargement, il faut compter jusqu'à une minute, le temps de
+télécharger R et les packages.
 
 ## Ce qui ressort
 
